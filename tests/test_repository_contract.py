@@ -2,6 +2,7 @@
 
 import importlib.util
 import shutil
+import subprocess
 import json
 import tempfile
 import unittest
@@ -20,6 +21,27 @@ class RepositoryContractTests(unittest.TestCase):
 
     def test_publish_remains_blocked_before_owner_configuration(self):
         self.assertTrue(validator.validate(ROOT, "publish"))
+
+    def test_optional_directory_names_and_untracked_data(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp) / "msc-test"
+            shutil.copytree(ROOT, dest, ignore=shutil.ignore_patterns(".git", "__pycache__"))
+            subprocess.run(["git", "init", "-q", str(dest)], check=True)
+            for relative in (
+                "examples/raw/example.txt",
+                "src/private/helper.py",
+                "data/raw/local-only.csv",
+            ):
+                path = dest / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("synthetic fixture", encoding="utf-8")
+            subprocess.run(["git", "-C", str(dest), "add", "examples", "src"], check=True)
+            self.assertEqual([], validator.validate(dest))
+            subprocess.run(
+                ["git", "-C", str(dest), "add", "-f", "data/raw/local-only.csv"], check=True
+            )
+            self.assertIn("Prohibited tracked research data path: data/raw/local-only.csv",
+                          validator.validate(dest))
 
     def test_missing_file_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
