@@ -18,7 +18,7 @@ SPEC.loader.exec_module(validator)
 class DocumentationTests(unittest.TestCase):
     def fixture(self, dest: Path) -> Path:
         shutil.copytree(ROOT, dest, ignore=shutil.ignore_patterns(
-            ".git", ".venv", "__pycache__", "_site", "site"))
+            ".git", ".venv", "__pycache__", "build"))
         return dest
 
     def test_scaffold_budgets_pass(self):

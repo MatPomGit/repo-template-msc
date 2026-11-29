@@ -24,8 +24,7 @@ __pycache__/
 *.pyc
 .venv/
 .ipynb_checkpoints/
-_site/
-site/
+/build/
 build/
 dist/
 .DS_Store

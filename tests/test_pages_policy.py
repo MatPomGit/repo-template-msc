@@ -18,7 +18,7 @@ SPEC.loader.exec_module(pages)
 class PagesPolicyTests(unittest.TestCase):
     def fixture(self, dest: Path) -> Path:
         shutil.copytree(ROOT, dest, ignore=shutil.ignore_patterns(
-            ".git", ".venv", "__pycache__", "_site", "site"))
+            ".git", ".venv", "__pycache__", "build"))
         return dest
 
     def test_baseline_passes(self):
@@ -31,31 +31,31 @@ class PagesPolicyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = self.fixture(Path(tmp) / "msc")
             config = root / "mkdocs.yml"
-            config.write_text(config.read_text().replace("docs_dir: pages", "docs_dir: docs"))
-            self.assertTrue(any("isolated docs_dir/pages" in s for s in pages.check_pages(root)))
+            config.write_text(config.read_text().replace("docs_dir: site", "docs_dir: docs"))
+            self.assertTrue(any("isolated docs_dir/site" in s for s in pages.check_pages(root)))
 
     def test_unlisted_material_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = self.fixture(Path(tmp) / "msc")
-            (root / "pages/protocol.md").write_text("Internal protocol", encoding="utf-8")
+            (root / "site/protocol.md").write_text("Internal protocol", encoding="utf-8")
             self.assertIn("PAGES NOT APPROVED: protocol.md", pages.check_pages(root))
 
     def test_direct_agent_instruction_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = self.fixture(Path(tmp) / "msc")
-            (root / "pages/index.md").write_text("Dla agenta: popraw stronę", encoding="utf-8")
+            (root / "site/index.md").write_text("Dla agenta: popraw stronę", encoding="utf-8")
             self.assertIn("PAGES EDITORIAL OR AGENT CONTENT: index.md", pages.check_pages(root))
 
     def test_editorial_note_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = self.fixture(Path(tmp) / "msc")
-            (root / "pages/index.md").write_text("Uwagi redakcyjne: dopisać badanie", encoding="utf-8")
+            (root / "site/index.md").write_text("Uwagi redakcyjne: dopisać badanie", encoding="utf-8")
             self.assertIn("PAGES EDITORIAL OR AGENT CONTENT: index.md", pages.check_pages(root))
 
     def test_unpublished_status_marker_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = self.fixture(Path(tmp) / "msc")
-            (root / "pages/index.md").write_text("Badanie NOT_COLLECTED", encoding="utf-8")
+            (root / "site/index.md").write_text("Badanie NOT_COLLECTED", encoding="utf-8")
             self.assertIn("PAGES EDITORIAL OR AGENT CONTENT: index.md", pages.check_pages(root))
 
     def test_contributing_guide_cannot_be_allowlisted(self):
@@ -70,7 +70,7 @@ class PagesPolicyTests(unittest.TestCase):
     def test_link_to_internal_file_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = self.fixture(Path(tmp) / "msc")
-            (root / "pages/index.md").write_text("[SAP](../research/analysis-plan.md)")
+            (root / "site/index.md").write_text("[SAP](../research/analysis-plan.md)")
             self.assertIn("PAGES INTERNAL REFERENCE: index.md", pages.check_pages(root))
 
     def test_unreviewed_plugin_rejected(self):
@@ -93,7 +93,7 @@ class PagesPolicyTests(unittest.TestCase):
     def test_unapproved_image_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = self.fixture(Path(tmp) / "msc")
-            pic = root / "pages/figure.png"
+            pic = root / "site/figure.png"
             pic.write_bytes(b"\x89PNG\r\n\x1a\n" + b"synthetic")
             policy = root / "config/pages-policy.json"
             p = json.loads(policy.read_text(encoding="utf-8"))
@@ -106,7 +106,7 @@ class PagesPolicyTests(unittest.TestCase):
         import hashlib
         with tempfile.TemporaryDirectory() as tmp:
             root = self.fixture(Path(tmp) / "msc")
-            pic = root / "pages/figure.png"
+            pic = root / "site/figure.png"
             pic.write_bytes(b"\x89PNG\r\n\x1a\n" + b"eXIf" + b"synthetic")
             policy = root / "config/pages-policy.json"
             p = json.loads(policy.read_text(encoding="utf-8"))
@@ -118,7 +118,7 @@ class PagesPolicyTests(unittest.TestCase):
     def test_direct_ai_command_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = self.fixture(Path(tmp) / "msc")
-            (root / "pages/index.md").write_text(
+            (root / "site/index.md").write_text(
                 "ChatGPT: zaktualizuj tę stronę.", encoding="utf-8")
             self.assertIn("PAGES EDITORIAL OR AGENT CONTENT: index.md",
                           pages.check_pages(root))
@@ -127,7 +127,7 @@ class PagesPolicyTests(unittest.TestCase):
         import hashlib
         with tempfile.TemporaryDirectory() as tmp:
             root = self.fixture(Path(tmp) / "msc")
-            file = root / "pages/manuscript-p01.pdf"
+            file = root / "site/manuscript-p01.pdf"
             file.write_bytes(b"%PDF-1.7\n1 0 obj\n<<>>\nendobj\n%%EOF")
             policy = root / "config/pages-policy.json"
             data = json.loads(policy.read_text(encoding="utf-8"))
@@ -144,7 +144,7 @@ class PagesPolicyTests(unittest.TestCase):
         import hashlib
         with tempfile.TemporaryDirectory() as tmp:
             root = self.fixture(Path(tmp) / "msc")
-            file = root / "pages/manuscript-p01.pdf"
+            file = root / "site/manuscript-p01.pdf"
             file.write_bytes(b"%PDF-1.7\n/OpenAction << /JavaScript >>\n%%EOF")
             policy = root / "config/pages-policy.json"
             data = json.loads(policy.read_text(encoding="utf-8"))
@@ -158,7 +158,7 @@ class PagesPolicyTests(unittest.TestCase):
     def test_symlink_to_private_file_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = self.fixture(Path(tmp) / "msc")
-            (root / "pages/secret.md").symlink_to(root / "research/ethics.md")
+            (root / "site/secret.md").symlink_to(root / "research/ethics.md")
             self.assertIn("PAGES SYMLINK: secret.md", pages.check_pages(root))
 
     def test_path_traversal_rejected(self):
@@ -197,7 +197,7 @@ class PagesPolicyTests(unittest.TestCase):
             root = self.fixture(Path(tmp) / "msc")
             for sample in blocked:
                 with self.subTest(sample=sample):
-                    (root / "pages/index.md").write_text(sample, encoding="utf-8")
+                    (root / "site/index.md").write_text(sample, encoding="utf-8")
                     self.assertIn("PAGES INTERNAL REFERENCE: index.md",
                                   pages.check_pages(root))
 
@@ -208,8 +208,8 @@ class PagesPolicyTests(unittest.TestCase):
             cfg = json.loads(policy.read_text(encoding="utf-8"))
             cfg["public_files"].append("methods.md")
             policy.write_text(json.dumps(cfg), encoding="utf-8")
-            (root / "pages/methods.md").write_text("# Metody\n", encoding="utf-8")
-            (root / "pages/index.md").write_text(
+            (root / "site/methods.md").write_text("# Metody\n", encoding="utf-8")
+            (root / "site/index.md").write_text(
                 "[Metody](methods.md) [Start](/index.md) "
                 "[Kontakt](mailto:example@example.org) "
                 '<a href="https://example.org/public">Zewnętrzny</a>',
@@ -219,7 +219,7 @@ class PagesPolicyTests(unittest.TestCase):
     def test_unapproved_local_target_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = self.fixture(Path(tmp) / "msc")
-            (root / "pages/index.md").write_text(
+            (root / "site/index.md").write_text(
                 "[Nieznane](unlisted.md)", encoding="utf-8")
             self.assertIn("PAGES INTERNAL REFERENCE: index.md",
                           pages.check_pages(root))

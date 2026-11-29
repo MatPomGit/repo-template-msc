@@ -9,7 +9,7 @@
 7. Przed rekrutacją sprawdź status zgody etycznej, prawną podstawę przetwarzania oraz wersje kwestionariuszy. Prawa do skal potwierdź oddzielnie.
 8. Wykorzystuj kanoniczny katalog aparatury Research Autopilot. Nie duplikuj jego kart ani nie uznawaj wykrycia USB/BLE za pomiar zwalidowany.
 9. Stosuj wersjonowane zależności: `msc-*` nauka, `app-*` aplikacje, `lib-*` pakiety; submoduły lub repozytoria źródłowe nie mogą być automatycznie podmieniane podczas reprodukcji zamrożonego eksperymentu.
-10. GitHub Pages może zawierać **wyłącznie jawnie zatwierdzone materiały z osobnego `pages/`**, nigdy kopię `docs/` ani repozytorium. Prywatne repo nie zapewnia prywatności strony. Stosuj [politykę Pages](docs/pages.md) i `python scripts/validate_pages.py`.
+10. GitHub Pages może zawierać **wyłącznie jawnie zatwierdzone materiały z osobnego `site/`**, nigdy kopię `docs/` ani repozytorium. Prywatne repo nie zapewnia prywatności strony. Stosuj [politykę Pages](docs/pages.md) i `python scripts/validate_pages.py`.
 11. Limit otwartych PR, reguły niezależnego przeglądu i zero dodatkowych wydatków są dziedziczone z aktualnej polityki Research Autopilot. Brak miejsca w WIP oznacza wstrzymanie nowego PR, nie obejście przez push do `main`.
 12. Po zmianach uruchom `python scripts/validate_repository.py --root . --phase scaffold`, zapisując SHA, zakres i faktyczny rezultat. `PASS` tylko po wykonanym teście.
 
@@ -41,7 +41,7 @@ Nie mieszaj stanów `PASS`, `FAIL`, `NOT_RUN`, `SKIPPED`, `UNAVAILABLE`, `NOT_AP
 
 ## Ochrona publikacji Pages i dokumentacji
 
-`docs/` to **wewnętrzna dokumentacja naukowo-techniczna**. `pages/` zawiera wyłącznie świadomie wybrane informacje dla odwiedzających. Każdy zasób wymaga wpisu w `config/pages-policy.json` i kontroli `scripts/validate_pages.py`.
+`docs/` to **wewnętrzna dokumentacja naukowo-techniczna**. `site/` zawiera wyłącznie świadomie wybrane informacje dla odwiedzających. Każdy zasób wymaga wpisu w `config/pages-policy.json` i kontroli `scripts/validate_pages.py`.
 
 **Nie wolno umieszczać na stronie** poleceń dla agentów AI, promptów, uwag edytorskich, notatek dla autora, `TODO`/placeholderów, porad o wspomaganiu repozytorium ani danych wrażliwych. Nie twórz `CONTRIBUTING.md` ani sekcji zachęcających do współtworzenia repozytorium. Nie zamieniaj instrukcji naukowych, procedur roboczych, prywatnych protokołów, hipotez nieprzeznaczonych do ujawnienia, wyników bez zatwierdzenia ani komentarzy agentów na tekst publiczny. Publikacja strony wymaga oddzielnej decyzji, weryfikacji jej rzeczywistej widoczności i przeglądu wygenerowanego HTML.
 
@@ -52,3 +52,6 @@ Stosuj [standard dokumentacji](docs/documentation.md), [budżety znaków](config
 ## Właściciel naukowy i autorstwo każdego manuskryptu
 
 Dla każdego nowego projektu utworzonego z tego szablonu ustaw rzeczywiste `scientific_owner` w `PROJECT_STATE.yaml` (w projektach Mateusza Pomianka: `Mateusz Pomianek`, konto `MatPomGit`) i zachowaj tę samą informację w metadanych każdej własnej publikacji oraz README manuskryptu. Nie pozostawiaj `REPLACE_OWNER` w gotowym repozytorium projektu. W źródłach manuskryptu podawaj zweryfikowanych autorów; właściciel naukowy nie jest automatycznie wyłącznym autorem ani właścicielem praw. Nie usuwaj potwierdzonych współautorów, nie przepisuj autorstwa cudzych prac. Repozytorium kanoniczne i status dowodowy są odrębnymi polami. Przed zakończeniem prac sprawdzaj spójność tych deklaracji w całym portfolio projektu.
+
+## Struktura KISS
+Twórz katalogi wyłącznie dla rzeczywistych artefaktów. Protokoły wspólne: `research/`; manuskrypty, ich analizy, rysunki i wyniki: `manuscripts/`; konfiguracja i zależności: `config/`; dokumentacja: `docs/`; testy: `tests/`; skrypty: `scripts/`; źródła witryny: `site/`; wynik MkDocs: `build/site/` (ignorowany). Nie twórz pustych katalogów danych, wyników, aparatury ani archiwów audytów. Dane wrażliwe pozostają poza repozytorium.

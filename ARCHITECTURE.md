@@ -9,7 +9,7 @@ Projekt `msc-*` jest właścicielem pytań naukowych, manuskryptów, analiz, pro
 - `software/`: odwołania do repozytoriów `app-*`/`lib-*`, wersje, SHA i kontrakty.
 - `equipment/`: odwołania po `equipment_id` do katalogu aparatury Research Autopilot.
 - `docs/`: wewnętrzna dokumentacja naukowo-inżynierska; nie jest źródłem GitHub Pages.
-- `pages/`: wyłącznie zatwierdzone materiały publiczne, z listą dopuszczonych zasobów i niezależną decyzją o publikacji.
+- `site/`: wyłącznie zatwierdzone materiały publiczne, z listą dopuszczonych zasobów i niezależną decyzją o publikacji.
 - `docs/architecture/`: opis przepływów, granic kodu badawczego, pochodzenia danych i odtwarzalności.
 - `docs/adr/`: decyzje architektoniczne (odrębne od decyzji naukowych w `research/decisions.md`).
 - `docs/security/`, `docs/operations/`: model zagrożeń, incydenty i procedury odtwarzania, bez tajnych danych.
