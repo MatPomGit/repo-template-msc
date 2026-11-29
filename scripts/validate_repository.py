@@ -24,7 +24,7 @@ REQUIRED = (
     "docs/architecture/README.md", "docs/architecture/data-flow.md",
     "docs/architecture/reproducibility.md", "docs/adr/README.md",
     "docs/adr/0001-research-data-boundaries.md", "docs/security/threat-model.md",
-    "docs/security/incident-response.md", "docs/operations/runbook.md",
+    "docs/security/incident-response.md", "docs/runbook.md",
     "scripts/validate_pages.py", "scripts/validate_documentation.py",
     "tests/test_pages_policy.py", "tests/test_documentation_policy.py",
     "mkdocs.yml", "docs/index.md", "docs/outputs.md",
