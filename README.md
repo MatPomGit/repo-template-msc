@@ -49,7 +49,7 @@ Zidentyfikowane braki, priorytety oraz kryteria akceptacji: [audyt z 2026-11-19]
 
 ## Własność i licencja
 
-Przed publikacją ustal autorstwo, instytucję, licencję kodu, prawne podstawy udostępniania materiałów i ewentualne licencje kwestionariuszy. Domyślny plik `LICENSE` **nie nadaje otwartej licencji**.
+Przed publikacją ustal autorstwo, instytucję, licencję kodu, prawne podstawy udostępniania materiałów i ewentualne licencje kwestionariuszy. Własny kod i dokumentacja szablonu są objęte Apache-2.0. Nie rozciąga to licencji na nowe manuskrypty, kwestionariusze, dane ani materiały osób trzecich. Zob. [NOTICE](NOTICE).
 
 ## Zotero i bibliografia
 
