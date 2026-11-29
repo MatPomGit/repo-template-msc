@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import csv
 import re
+import subprocess
 import sys
 from pathlib import Path, PurePosixPath
 
@@ -33,7 +34,7 @@ REQUIRED = (
     ".github/ISSUE_TEMPLATE/research-task.md",
 )
 
-PROHIBITED_SEGMENTS = {"raw", "private", "processed-private"}
+PROTECTED_DATA_DIRS = ("data/raw", "data/private", "data/processed-private", "results/private")
 REQUIRED_STATE_KEYS = (
     "schema_version", "project_id", "repository_type", "programme",
     "research_phase", "ethics_status", "preregistration_status",
@@ -218,12 +219,26 @@ def validate(root: Path, phase: str = "scaffold") -> list[str]:
     issues.extend(check_documentation(root))
     issues.extend(check_pages(root))
 
-    for p in root.rglob("*"):
-        if not p.is_file() or p.is_symlink():
-            continue
-        rel = p.relative_to(root)
-        if any(s in PROHIBITED_SEGMENTS for s in rel.parts):
-            issues.append(f"Prohibited path in repository tree: {rel}")
+    # Only actual research-data locations are protected; ordinary source or
+    # fixture directories with the same names are not a privacy violation.
+    if (root / ".git").exists():
+        try:
+            tracked = subprocess.run(
+                ["git", "-C", str(root), "ls-files", "-z", "--", *PROTECTED_DATA_DIRS],
+                check=True, capture_output=True, timeout=10,
+            ).stdout.decode("utf-8").split("\0")
+            for rel in filter(None, tracked):
+                issues.append(f"Prohibited tracked research data path: {rel}")
+        except (OSError, UnicodeError, subprocess.SubprocessError):
+            issues.append("Cannot verify tracked research data paths")
+    else:
+        # Exported trees have no index, so inspect only protected data locations.
+        for directory in PROTECTED_DATA_DIRS:
+            path = root / directory
+            if path.is_file() or path.is_symlink() or any(
+                p.is_file() or p.is_symlink() for p in path.rglob("*")
+            ):
+                issues.append(f"Prohibited research data path in exported tree: {directory}")
     return sorted(set(issues))
 
 
