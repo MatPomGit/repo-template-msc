@@ -55,3 +55,6 @@ Dla każdego nowego projektu utworzonego z tego szablonu ustaw rzeczywiste `scie
 
 ## Struktura KISS
 Twórz katalogi wyłącznie dla rzeczywistych artefaktów. Protokoły wspólne: `research/`; manuskrypty, ich analizy, rysunki i wyniki: `manuscripts/`; konfiguracja i zależności: `config/`; dokumentacja: `docs/`; testy: `tests/`; skrypty: `scripts/`; źródła witryny: `site/`; wynik MkDocs: `build/site/` (ignorowany). Nie twórz pustych katalogów danych, wyników, aparatury ani archiwów audytów. Dane wrażliwe pozostają poza repozytorium.
+
+## KISS: minimalna architektura i runbook
+Wybieraj najprostsze rozwiązanie spełniające rzeczywiste wymagania. Nie twórz warstw, usług, frameworków, abstrakcji, konfiguracji ani katalogów na zapas. Unikaj duplikowania kodu i metadanych. Preferuj prostą obsługę i jedną gałąź rozwojową główną; warianty platform umieszczaj w `src/`, gdy są potrzebne. Uzasadnij każdą dodatkową złożoność. Testy sprawdzają zachowanie i bezpieczeństwo, nie narzucają zbędnej struktury. Utrzymuj jeden obowiązkowy [runbook](docs/runbook.md); aktualizuj go wraz ze zmianami operacyjnymi. Nie publikuj go jako witryny.

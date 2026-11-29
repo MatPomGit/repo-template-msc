@@ -6,7 +6,7 @@ Przy rozpoczęciu projektu opisz sprawdzone polecenia tworzenia izolowanego śro
 
 Oddziel od siebie: statyczną kontrolę kontraktu, kontrolę Zotero, kompilację redakcyjną i rzeczywistą analizę danych. Raportuj niezrealizowane kroki jako `NOT_RUN` lub `UNAVAILABLE`, nigdy `PASS`. Aktualizację i rollback środowiska przeprowadzaj wyłącznie w uprawnionych lokalizacjach, bez przerywania cudzych obliczeń.
 
-Wytyczne źródłowe: [reprodukowalność](../../REPRODUCIBILITY.md), [formaty redakcyjne](../journal-formats.md), [Zotero](../zotero.md) i [dane](../../research/data-management.md).
+Wytyczne źródłowe: [reprodukowalność](../REPRODUCIBILITY.md), [formaty redakcyjne](journal-formats.md), [Zotero](zotero.md) i [dane](../research/data-management.md).
 
 ## Ochrona gałęzi `main` i weryfikacja PR
 
