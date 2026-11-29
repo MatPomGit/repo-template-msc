@@ -13,7 +13,7 @@ Kanoniczne źródła prawdy są rozdzielone: [README](../README.md) opisuje proj
 | `CODE_OF_CONDUCT.md`, `SUPPORT.md`, pojedyncze ADR | 6 000–6 500 |
 | `GOVERNANCE.md` | 7 000 |
 | Wewnętrzne rozdziały dokumentacji | 8 500–10 000 |
-| Strony publiczne w `pages/` | 6 000 |
+| Strony publiczne w `site/` | 6 000 |
 | `research/protocol.md`, `research/analysis-plan.md` | 12 000 |
 
 Ścieżki protokołu, SAP, etyki i dokumentów naukowych mogą być mapowane z `PROJECT_STATE.yaml`: limit podąża za aktualnym plikiem, a nie zmusza do zachowania pierwotnej nazwy. Nie uznawaj starego placeholdera za dokument kanoniczny.
@@ -30,6 +30,6 @@ Kanoniczne źródła prawdy są rozdzielone: [README](../README.md) opisuje proj
 
 **Manuskrypt i zgłoszenie:** wykorzystuj jeden kanoniczny LaTeX/BibTeX na artykuł, rysunki TikZ w `figures/` i osobne profile redakcyjne. Weryfikuj przypisy Zotero, kompilację, wydawnicze warunki licencji i prawa do danych. `QMD` dopuszczaj wyłącznie po świadomym wyborze.
 
-**Publikacja Pages:** pisz wyłącznie w `pages/`, na podstawie zatwierdzonych faktów. Nie kopiuj `docs/`, protokołów, notatek redakcyjnych i instrukcji do agentów. Kontroluj zawartość, linki i widoczność witryny, szczególnie przy prywatnym repozytorium. Pełna polityka: [GitHub Pages](pages.md).
+**Publikacja Pages:** pisz wyłącznie w `site/`, na podstawie zatwierdzonych faktów. Nie kopiuj `docs/`, protokołów, notatek redakcyjnych i instrukcji do agentów. Kontroluj zawartość, linki i widoczność witryny, szczególnie przy prywatnym repozytorium. Pełna polityka: [GitHub Pages](pages.md).
 
 Budżety znaków służą ograniczeniu redundancji. Brak testów, nieaktualne odnośniki, dane prywatne i niepotwierdzone twierdzenia stanowią niezależne błędy jakości.

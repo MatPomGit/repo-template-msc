@@ -19,7 +19,7 @@ REQUIRED = (
     "LICENSE", "SECURITY.md", "CODE_OF_CONDUCT.md", "GOVERNANCE.md",
     "SUPPORT.md", ".github/AGENT_WORKFLOW.md", ".gitignore", ".gitattributes",
     "config/pages-policy.json", "config/documentation-policy.json",
-    "pages/index.md", "docs/pages.md", "docs/releases.md", "docs/documentation.md",
+    "site/index.md", "docs/pages.md", "docs/releases.md", "docs/documentation.md",
     "scripts/validate_site.py", "tests/test_site_policy.py",
     "docs/architecture/README.md", "docs/architecture/data-flow.md",
     "docs/architecture/reproducibility.md", "docs/adr/README.md",
@@ -28,7 +28,7 @@ REQUIRED = (
     "scripts/validate_pages.py", "scripts/validate_documentation.py",
     "tests/test_pages_policy.py", "tests/test_documentation_policy.py",
     "mkdocs.yml", "docs/index.md", "docs/outputs.md",
-    "data/README.md", "results/README.md", "equipment/README.md",
+    "docs/data-storage.md", "docs/results.md", "docs/equipment.md",
     ".github/PULL_REQUEST_TEMPLATE.md",
     ".github/ISSUE_TEMPLATE/research-task.md",
 )
@@ -56,7 +56,7 @@ DOCUMENTS = {
     "preregistration_path": "research/preregistration.md",
     "decisions_path": "research/decisions.md",
     "evidence_register_path": "research/evidence-register.csv",
-    "software_manifest_path": "software/dependencies.yaml",
+    "software_manifest_path": "config/dependencies.yaml",
 }
 
 
@@ -204,13 +204,13 @@ def validate(root: Path, phase: str = "scaffold") -> list[str]:
             issues.append("Invalid evidence-register.csv header")
 
     if phase == "publish":
-        for f in ("README.md", "CITATION.cff", "pages/index.md", "mkdocs.yml"):
+        for f in ("README.md", "CITATION.cff", "site/index.md", "mkdocs.yml"):
             file = root / f
             if file.is_file() and ("REPLACE" in file.read_text(encoding="utf-8") or "[Tytuł" in file.read_text(encoding="utf-8")):
                 issues.append(f"Unresolved template placeholder in {f}")
         if (root / "LICENSE").is_file() and "[WŁAŚCICIEL PRAW]" in (root / "LICENSE").read_text(encoding="utf-8"):
             issues.append("Unresolved copyright holder in LICENSE")
-        for f in ("README.md", "pages/index.md", "docs/outputs.md"):
+        for f in ("README.md", "site/index.md", "docs/outputs.md"):
             file = root / f
             if file.is_file() and ("NOT_CONFIGURED" in file.read_text(encoding="utf-8") or "REPLACE" in file.read_text(encoding="utf-8")):
                 issues.append(f"Publication metadata requires review: {f}")

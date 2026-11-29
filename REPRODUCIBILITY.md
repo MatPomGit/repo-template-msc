@@ -1,6 +1,6 @@
 # Reprodukowalność
 
-Przed udostępnieniem publicznym zweryfikuj pochodzenie wszystkich rezultatów; `docs/`, konfiguracje reprodukowalności i raporty testów nie są automatycznie materiałami publicznymi. Witrynę przygotowuj wyłącznie w `pages/`.
+Przed udostępnieniem publicznym zweryfikuj pochodzenie wszystkich rezultatów; `docs/`, konfiguracje reprodukowalności i raporty testów nie są automatycznie materiałami publicznymi. Witrynę przygotowuj wyłącznie w `site/`.
 
 Dla każdego zatwierdzonego wyniku zapisuj: Git SHA manuskryptu i kodu analizy; wersje zależności i środowiska; identyfikatory aparatury; schemat danych i jednostki; protokół, ustawienia kalibracji, randomizacji, ziarno RNG; wersję i sumę kontrolną zbioru danych; polecenia odtworzenia; liczbę obserwacji i wyłączeń; status wykonania; odchylenia i wyniki negatywne.
 

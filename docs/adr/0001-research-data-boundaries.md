@@ -10,7 +10,7 @@ Projekt manuskryptowy może zawierać dane pomiarowe i informacje zastrzeżone o
 
 ## Propozycja
 
-Wewnątrz projektu rozdzielamy kod, konfigurację, dane pomiarowe, dokumentację `docs/` i materiały publiczne w `pages/`. Wszystkie zasoby witryny mają być dopuszczane pojedynczo, bez automatycznego kopiowania plików repozytorium. Publikacja wymaga zweryfikowania zgód, etyki, praw licencyjnych, statusów naukowych i widoczności strony.
+Wewnątrz projektu rozdzielamy kod, konfigurację, dane pomiarowe, dokumentację `docs/` i materiały publiczne w `site/`. Wszystkie zasoby witryny mają być dopuszczane pojedynczo, bez automatycznego kopiowania plików repozytorium. Publikacja wymaga zweryfikowania zgód, etyki, praw licencyjnych, statusów naukowych i widoczności strony.
 
 ## Alternatywy
 

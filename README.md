@@ -20,13 +20,13 @@ Opisz główne pytanie, wkład, populację/zestaw danych i ograniczenia. Nie tra
 
 ## Badanie i reprodukowalność
 
-Protokół: [research/protocol.md](research/protocol.md). Plan analiz: [research/analysis-plan.md](research/analysis-plan.md). Etyka: [research/ethics.md](research/ethics.md). Dane: [research/data-management.md](research/data-management.md). Źródła dowodów: [research/evidence-register.csv](research/evidence-register.csv). Decyzje: [research/decisions.md](research/decisions.md). Aparatura: [equipment/README.md](equipment/README.md). Oprogramowanie: [software/dependencies.yaml](software/dependencies.yaml).
+Protokół: [research/protocol.md](research/protocol.md). Plan analiz: [research/analysis-plan.md](research/analysis-plan.md). Etyka: [research/ethics.md](research/ethics.md). Dane: [research/data-management.md](research/data-management.md). Źródła dowodów: [research/evidence-register.csv](research/evidence-register.csv). Decyzje: [research/decisions.md](research/decisions.md). Aparatura: [docs/equipment.md](docs/equipment.md). Oprogramowanie: [config/dependencies.yaml](config/dependencies.yaml).
 
 Wersje kodu oraz zależności muszą być przypięte do SHA, tagu lub digestu; brak zwalidowanego pomiaru oznacz `NOT_VERIFIED`, nie `PASS`.
 
 ## Otwarta nauka
 
-Strona projektu: **NOT_CONFIGURED**. Prerejestracja: **NOT_REGISTERED**. Preprint: **NOT_PUBLISHED**. Zbiór danych: **NOT_PUBLISHED**. Identyfikatory DOI i URL dodawać dopiero po ich potwierdzeniu. Publiczna strona MkDocs korzysta wyłącznie z odrębnego `pages/` i jawnej listy plików dopuszczonych do publikacji. Wewnętrzne `docs/` nigdy nie są źródłem witryny. Publikacja wymaga osobnego zatwierdzenia, szczególnie dla prywatnych repozytoriów.
+Strona projektu: **NOT_CONFIGURED**. Prerejestracja: **NOT_REGISTERED**. Preprint: **NOT_PUBLISHED**. Zbiór danych: **NOT_PUBLISHED**. Identyfikatory DOI i URL dodawać dopiero po ich potwierdzeniu. Publiczna strona MkDocs korzysta wyłącznie z odrębnego `site/` i jawnej listy plików dopuszczonych do publikacji. Wewnętrzne `docs/` nigdy nie są źródłem witryny. Publikacja wymaga osobnego zatwierdzenia, szczególnie dla prywatnych repozytoriów.
 
 ## Architektura, bezpieczeństwo i dokumentacja
 

@@ -23,7 +23,7 @@ protocol_path: research/protocol.md
 analysis_plan_path: research/analysis-plan.md
 data_management_path: research/data-management.md
 evidence_register_path: research/evidence-register.csv
-software_manifest_path: software/dependencies.yaml
+software_manifest_path: config/dependencies.yaml
 publication_tracks:
   - id: P01
     path: manuscripts/P01

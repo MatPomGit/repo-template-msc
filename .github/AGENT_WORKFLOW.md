@@ -24,7 +24,7 @@ Każdy rezultat ma właściwe SHA, polecenie, środowisko, `PASS/FAIL/NOT_RUN/UN
 
 Przed merge sprawdź base/HEAD SHA, zmienione pliki, aktualne testy, recenzję i właściwe uprawnienia. Nie obchodź branch protection. Po merge sprawdź faktyczny commit `main`. Ukończony PR nie jest złożonym manuskryptem, opublikowaną witryną, prerejestracją ani zaakceptowaną pracą.
 
-GitHub Pages ma wyłącznie jawnie wybrane `pages/` i [politykę](../docs/pages.md). Przed udostępnieniem wymagaj niezależnego przeglądu finalnego HTML, pozostałych zasobów i widoczności witryny oraz osobnej zgody właściciela. Nie publikuj automatycznie `docs/` lub danych badawczych. Dla prywatnego repo szczególnie sprawdź, czy strona nie będzie publiczna.
+GitHub Pages ma wyłącznie jawnie wybrane `site/` i [politykę](../docs/pages.md). Przed udostępnieniem wymagaj niezależnego przeglądu finalnego HTML, pozostałych zasobów i widoczności witryny oraz osobnej zgody właściciela. Nie publikuj automatycznie `docs/` lub danych badawczych. Dla prywatnego repo szczególnie sprawdź, czy strona nie będzie publiczna.
 
 ## DoD, blokady i wznowienie
 

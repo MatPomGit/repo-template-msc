@@ -110,7 +110,7 @@ def read_policy(root: Path) -> tuple[dict, list[str]]:
     try:
         data = json.loads((root / "config/pages-policy.json").read_text(encoding="utf-8"))
         if ((data.get("source_dir"), data.get("output_dir"), data.get("mkdocs_config")) !=
-                ("pages", "_site", "mkdocs.yml")):
+                ("site", "build/site", "mkdocs.yml")):
             return {}, ["SITE POLICY: source and build directories must be isolated"]
         theme = data["approved_theme_assets"]
         images = data["approved_image_sha256"]
@@ -216,7 +216,7 @@ def check_site(site: Path, *, strict: bool = False, root: Path = ROOT) -> list[s
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--site", type=Path, default=ROOT / "_site")
+    parser.add_argument("--site", type=Path, default=ROOT / "build/site")
     parser.add_argument("--strict", action="store_true")
     args = parser.parse_args()
     errors = check_site(args.site, strict=args.strict)

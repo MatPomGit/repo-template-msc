@@ -10,7 +10,7 @@ from validate_site import check_site
 
 class SiteTests(unittest.TestCase):
     def site(self,d):
-        site=Path(d)/"_site"
+        site=Path(d)/"build/site"
         site.mkdir(parents=True)
         (site/"index.html").write_text("<h1>Projekt badawczy</h1>",encoding="utf-8")
         return site
