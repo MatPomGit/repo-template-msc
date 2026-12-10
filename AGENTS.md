@@ -59,6 +59,10 @@ Twórz katalogi wyłącznie dla rzeczywistych artefaktów. Protokoły wspólne: 
 ## KISS: minimalna architektura i runbook
 Wybieraj najprostsze rozwiązanie spełniające rzeczywiste wymagania. Nie twórz warstw, usług, frameworków, abstrakcji, konfiguracji ani katalogów na zapas. Unikaj duplikowania kodu i metadanych. Preferuj prostą obsługę i jedną gałąź rozwojową główną; warianty platform umieszczaj w `src/`, gdy są potrzebne. Uzasadnij każdą dodatkową złożoność. Testy sprawdzają zachowanie i bezpieczeństwo, nie narzucają zbędnej struktury. Utrzymuj jeden obowiązkowy [runbook](docs/runbook.md); aktualizuj go wraz ze zmianami operacyjnymi. Nie publikuj go jako witryny.
 
-## Decyzja właściciela naukowego: wkład przyrostowy (2026-12-10)
+## Wkład naukowy (2026-12-10)
 
-Dla wszystkich istniejących i przyszłych artykułów bezwzględną nowość zastępuje ocena wartości naukowej. Dopuszczalne są przyrost wiedzy, rozszerzenie lub porównanie metod, replikacja bezpośrednia lub konceptualna, walidacja, analiza ograniczeń oraz zastosowanie istniejącego rozwiązania w innym kontekście. Częściowa zbieżność z literaturą sama w sobie nie uzasadnia BLOCKED, HOLD ani NO-GO. Dokumentuj podobieństwa, cytowania, cel poznawczy, adekwatną metodę i proporcjonalne twierdzenia. Zachowaj zasady odrębności publikacji i unikaj podwójnego publikowania tych samych wyników. Ponownie oceń wcześniejsze blokady wynikające wyłącznie z niedostatecznej nowości i kontynuuj pierwsze dopuszczalne zadanie po zapisaniu uzasadnienia. Niniejsza decyzja zastępuje wcześniejsze wymagania bezwzględnej nowości w lokalnych planach i bramkach; pozostałe wymogi metodologiczne, etyczne, bezpieczeństwa, uprawnień, CI i publikacji zachowują moc. Decyzja nie potwierdza wyników ani nie zastępuje zgody na pomiary, integrację lub publikację.
+W planach i audytach wszystkich artykułów oceniaj udokumentowaną wartość naukową zamiast bezwzględnej nowości. Wkładem może być przyrost wiedzy, rozszerzenie lub porównanie metod, replikacja, walidacja, analiza ograniczeń albo zastosowanie metody w innym kontekście.
+
+Wskaż źródła, podobieństwa, pytanie badawcze i adekwatną metodę. Ogranicz wnioski do dowodów i zachowaj odrębność publikacji. Sama zbieżność z literaturą nie uzasadnia blokady. Oceń ponownie blokady oparte wyłącznie na nowości. Uzasadnij decyzję przed przejściem do pierwszego dopuszczalnego zadania.
+
+Wymogi metodologiczne, etyczne, bezpieczeństwa, uprawnień, CI i publikacji pozostają w mocy. Ocena wkładu nie potwierdza wyników ani nie zastępuje zgody na pomiary, scalenie lub publikację.
