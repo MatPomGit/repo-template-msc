@@ -58,3 +58,11 @@ Twórz katalogi wyłącznie dla rzeczywistych artefaktów. Protokoły wspólne: 
 
 ## KISS: minimalna architektura i runbook
 Wybieraj najprostsze rozwiązanie spełniające rzeczywiste wymagania. Nie twórz warstw, usług, frameworków, abstrakcji, konfiguracji ani katalogów na zapas. Unikaj duplikowania kodu i metadanych. Preferuj prostą obsługę i jedną gałąź rozwojową główną; warianty platform umieszczaj w `src/`, gdy są potrzebne. Uzasadnij każdą dodatkową złożoność. Testy sprawdzają zachowanie i bezpieczeństwo, nie narzucają zbędnej struktury. Utrzymuj jeden obowiązkowy [runbook](docs/runbook.md); aktualizuj go wraz ze zmianami operacyjnymi. Nie publikuj go jako witryny.
+
+## Wkład naukowy (2026-12-10)
+
+W planach i audytach wszystkich artykułów oceniaj udokumentowaną wartość naukową zamiast bezwzględnej nowości. Wkładem może być przyrost wiedzy, rozszerzenie lub porównanie metod, replikacja, walidacja, analiza ograniczeń albo zastosowanie metody w innym kontekście.
+
+Wskaż źródła, podobieństwa, pytanie badawcze i adekwatną metodę. Ogranicz wnioski do dowodów i zachowaj odrębność publikacji. Sama zbieżność z literaturą nie uzasadnia blokady. Oceń ponownie blokady oparte wyłącznie na nowości. Uzasadnij decyzję przed przejściem do pierwszego dopuszczalnego zadania.
+
+Wymogi metodologiczne, etyczne, bezpieczeństwa, uprawnień, CI i publikacji pozostają w mocy. Ocena wkładu nie potwierdza wyników ani nie zastępuje zgody na pomiary, scalenie lub publikację.
